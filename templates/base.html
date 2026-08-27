@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="qq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Magazin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <a href="/" class="logo">Magazin</a>
+        <nav class="nav-links">
+            <a href="/">Katalog</a>
+            <a href="/cart">Korzina (<span id="cart-count">0</span>)</a>
+            <a href="/admin">Admin Panel</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Premium Magazin. Minimalizm hám sapa.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

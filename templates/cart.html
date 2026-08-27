@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Korzina</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Súwret</th>
+                <th>Ónim</th>
+                <th>Baha</th>
+                <th>Muǵdarı</th>
+                <th>Háreket</th>
+            </tr>
+        </thead>
+        <tbody id="cart-items">
+            <!-- JavaScript arqalı toltırıladı -->
+        </tbody>
+    </table>
+    <div style="margin-top: 30px; text-align: right;">
+        <h3>Ulıwma summa: $<span id="cart-total">0</span></h3>
+        <br>
+        <a href="/checkout" class="btn" style="width: auto; padding: 15px 40px;">Rásmiylestiriw</a>
+    </div>
+</div>
+{% endblock %}

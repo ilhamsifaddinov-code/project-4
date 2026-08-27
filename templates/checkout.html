@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 600px;">
+    <h2 class="section-title">Tólew hám Jetkeriw</h2>
+    <form onsubmit="submitOrder(event)">
+        <div class="form-group">
+            <label>Tolıq atıńız</label>
+            <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+            <label>Telefon nomeri</label>
+            <input type="text" id="phone" required>
+        </div>
+        <div class="form-group">
+            <label>Mánzil</label>
+            <input type="text" id="address" required>
+        </div>
+        <div class="form-group">
+            <label>Tólew usılı</label>
+            <select id="payment" required>
+                <option value="Click">Click (Simulyaciya)</option>
+                <option value="Payme">Payme (Simulyaciya)</option>
+                <option value="Stripe">Stripe / Visa (Simulyaciya)</option>
+            </select>
+        </div>
+        <button type="submit" class="btn" id="checkout-btn">Tólemdi tastıyıqlaw</button>
+    </form>
+</div>
+{% endblock %}

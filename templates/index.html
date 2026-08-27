@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <h1>Jazǵı Kollekciya</h1>
+    <p>Jańa máwsim ushın premium tańlawlar</p>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Katalog</h2>
+    <div class="grid">
+        {% for p in products %}
+        <div class="card" onclick="window.location.href='/product/{{ p.id }}'">
+            <img src="{{ p.image }}" alt="{{ p.name }}">
+            <div class="card-info">
+                <span class="card-title">{{ p.name }}</span>
+                <span class="card-price">${{ p.price }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="product-layout">
+        <div class="product-image">
+            <img src="{{ p.image }}" alt="{{ p.name }}">
+        </div>
+        <div class="product-info">
+            <h1>{{ p.name }}</h1>
+            <p class="price">${{ p.price }}</p>
+            <p style="color: #666; margin-bottom: 20px;">{{ p.description }}</p>
+
+            <div class="selectors">
+                <label for="color">Reń tańlań:</label>
+                <select id="color">
+                    {% for color in p.colors.split(',') %}
+                    <option value="{{ color }}">{{ color }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="size">Razmer tańlań:</label>
+                <select id="size">
+                    {% for size in p.sizes.split(',') %}
+                    <option value="{{ size }}">{{ size }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button class="btn" onclick="addToCart({{ p.id }}, '{{ p.name }}', {{ p.price }}, '{{ p.image }}')">Korzinaǵa qosıw</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

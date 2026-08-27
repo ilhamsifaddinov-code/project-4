@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h1 style="text-transform: uppercase; margin-bottom: 40px;">Admin Dashboard</h1>
+    
+    <h2 class="section-title">Túsip atırǵan Buyırtpalar</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Qarıydar</th>
+                <th>Summa</th>
+                <th>Tólew Usılı</th>
+                <th>Status</th>
+                <th>Sáne</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.customer_name }}<br><small>{{ order.phone }}</small></td>
+                <td>${{ order.total }}</td>
+                <td>{{ order.payment_method }}</td>
+                <td><strong>{{ order.status }}</strong></td>
+                <td>{{ order.date }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6">Ele buyırtpalar joq.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br><br><br>
+
+    <h2 class="section-title">Bazadaǵı Ónimler</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Atı</th>
+                <th>Kategoriya</th>
+                <th>Baha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.category }}</td>
+                <td>${{ p.price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
